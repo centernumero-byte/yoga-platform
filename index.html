@@ -2,6 +2,13 @@
 <html lang="ru" data-lang="ru">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#241a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yoga Platform">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yoga Platform</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
@@ -214,9 +221,9 @@ const I18N = {
   ru: {
     loginTitle:"Вход в платформу", email:"Email", password:"Пароль", password2:"Повторите пароль", enter:"Войти", forgot:"Забыли пароль?", or:"или",
     registerBtn:"Зарегистрироваться", register:"Регистрация", haveAccount:"← Вернуться ко входу", resetTitle:"Восстановление пароля", sendLink:"Отправить ссылку",
-    lastName:"Фамилия", firstName:"Имя", phone:"Телефон", teacherCodeOpt:"Код учителя (если есть)", createAcc:"Создать аккаунт", logout:"Выйти",
+    lastName:"Фамилия", firstName:"Имя", phone:"Телефон", teacherCodeOpt:"Код учителя (если есть)", createAcc:"Создать аккаунт", logout:"Выйти", installApp:"Установить приложение", installHow:"На iPhone/iPad: откройте сайт в Safari, нажмите кнопку «Поделиться» (квадрат со стрелкой) и выберите «На экран «Домой»». На компьютере: в Chrome или Edge нажмите значок установки в адресной строке.", installDone:"Приложение уже установлено на этом устройстве.",
     fillAll:"Заполните все поля.", badPhone:"Телефон в формате +77001234567.", pwShort:"Пароль — минимум 6 символов.", pwMismatch:"Пароли не совпадают.",
-    wrongLogin:"Неверный email или пароль.", regOk:"Регистрация завершена.", emailExists:"Этот email уже зарегистрирован. Войдите со своим паролем или восстановите пароль.", regError:"Не удалось зарегистрироваться. Попробуйте ещё раз.", badEmail:"Проверьте email.",
+    wrongLogin:"Неверный email или пароль.", notConfirmed:"Почта ещё не подтверждена. Откройте письмо от BN Center (проверьте папку «Спам») и нажмите ссылку подтверждения, затем войдите снова.", regOk:"Регистрация завершена.", emailExists:"Этот email уже зарегистрирован. Войдите со своим паролем или восстановите пароль.", regError:"Не удалось зарегистрироваться. Попробуйте ещё раз.", badEmail:"Проверьте email.",
     linkSent:"Ссылка отправлена на почту.", notMember:"Вы ещё не зарегистрированы на этой платформе. Нажмите «Зарегистрироваться».", footer:"Все права защищены", loading:"Загрузка…",
     home:"Главная", favorites:"Избранное", access:"Доступ", welcome:"Добро пожаловать", welcomeText:"Выберите раздел в меню слева.",
     noAccessTitle:"Доступ пока закрыт", noAccessText:"Разделы откроются, когда администратор предоставит вам доступ. Обратитесь к администратору.",
@@ -238,9 +245,9 @@ const I18N = {
   kz: {
     loginTitle:"Платформаға кіру", email:"Email", password:"Құпиясөз", password2:"Құпиясөзді қайталаңыз", enter:"Кіру", forgot:"Құпиясөзді ұмыттыңыз ба?", or:"немесе",
     registerBtn:"Тіркелу", register:"Тіркелу", haveAccount:"← Кіруге оралу", resetTitle:"Құпиясөзді қалпына келтіру", sendLink:"Сілтеме жіберу",
-    lastName:"Тегі", firstName:"Аты", phone:"Телефон", teacherCodeOpt:"Ұстаз коды (бар болса)", createAcc:"Аккаунт ашу", logout:"Шығу",
+    lastName:"Тегі", firstName:"Аты", phone:"Телефон", teacherCodeOpt:"Ұстаз коды (бар болса)", createAcc:"Аккаунт ашу", logout:"Шығу", installApp:"Қосымшаны орнату", installHow:"iPhone/iPad-та: сайтты Safari-де ашып, «Бөлісу» батырмасын (жебелі шаршы) басыңыз да, «Басты экранға» тармағын таңдаңыз. Компьютерде: Chrome немесе Edge мекенжай жолындағы орнату белгісін басыңыз.", installDone:"Қосымша осы құрылғыда орнатылған.",
     fillAll:"Барлық өрісті толтырыңыз.", badPhone:"Телефон +77001234567 форматында.", pwShort:"Құпиясөз — кемінде 6 таңба.", pwMismatch:"Құпиясөздер сәйкес емес.",
-    wrongLogin:"Email немесе құпиясөз қате.", regOk:"Тіркелу аяқталды.", emailExists:"Бұл email тіркелген. Өз құпиясөзіңізбен кіріңіз немесе оны қалпына келтіріңіз.", regError:"Тіркелу сәтсіз болды. Қайталап көріңіз.", badEmail:"Email-ді тексеріңіз.",
+    wrongLogin:"Email немесе құпиясөз қате.", notConfirmed:"Пошта әлі расталмаған. BN Center жіберген хатты ашып («Спам» папкасын да тексеріңіз), растау сілтемесін басыңыз, содан кейін қайта кіріңіз.", regOk:"Тіркелу аяқталды.", emailExists:"Бұл email тіркелген. Өз құпиясөзіңізбен кіріңіз немесе оны қалпына келтіріңіз.", regError:"Тіркелу сәтсіз болды. Қайталап көріңіз.", badEmail:"Email-ді тексеріңіз.",
     linkSent:"Сілтеме поштаға жіберілді.", notMember:"Сіз бұл платформада әлі тіркелмегенсіз. «Тіркелу» батырмасын басыңыз.", footer:"Барлық құқықтар қорғалған", loading:"Жүктелуде…",
     home:"Басты бет", favorites:"Таңдаулылар", access:"Қолжетімділік", welcome:"Қош келдіңіз", welcomeText:"Сол жақтағы мәзірден бөлімді таңдаңыз.",
     noAccessTitle:"Қолжетімділік әзірге жабық", noAccessText:"Әкімші қолжетімділік бергенде бөлімдер ашылады. Әкімшіге хабарласыңыз.",
@@ -262,9 +269,9 @@ const I18N = {
   uz: {
     loginTitle:"Платформага кириш", email:"Email", password:"Парол", password2:"Паролни такрорланг", enter:"Кириш", forgot:"Паролни унутдингизми?", or:"ёки",
     registerBtn:"Рўйхатдан ўтиш", register:"Рўйхатдан ўтиш", haveAccount:"← Киришга қайтиш", resetTitle:"Паролни тиклаш", sendLink:"Ҳавола юбориш",
-    lastName:"Фамилия", firstName:"Исм", phone:"Телефон", teacherCodeOpt:"Устоз коди (бўлса)", createAcc:"Аккаунт очиш", logout:"Чиқиш",
+    lastName:"Фамилия", firstName:"Исм", phone:"Телефон", teacherCodeOpt:"Устоз коди (бўлса)", createAcc:"Аккаунт очиш", logout:"Чиқиш", installApp:"Иловани ўрнатиш", installHow:"iPhone/iPad’да: сайтни Safari’да очинг, «Улашиш» тугмасини (стрелкали квадрат) босинг ва «Бош экранга» бандини танланг. Компьютерда: Chrome ёки Edge манзил сатридаги ўрнатиш белгисини босинг.", installDone:"Илова ушбу қурилмада ўрнатилган.",
     fillAll:"Барча майдонларни тўлдиринг.", badPhone:"Телефон +998901234567 шаклида.", pwShort:"Парол — камида 6 белги.", pwMismatch:"Пароллар мос эмас.",
-    wrongLogin:"Email ёки парол нотўғри.", regOk:"Рўйхатдан ўтиш якунланди.", emailExists:"Бу email рўйхатдан ўтган. Ўз паролингиз билан киринг ёки уни тикланг.", regError:"Рўйхатдан ўтиб бўлмади. Қайта уриниб кўринг.", badEmail:"Email'ни текширинг.",
+    wrongLogin:"Email ёки парол нотўғри.", notConfirmed:"Почта ҳали тасдиқланмаган. BN Center юборган хатни очинг («Спам» папкасини ҳам текширинг), тасдиқлаш ҳаволасини босинг ва қайта киринг.", regOk:"Рўйхатдан ўтиш якунланди.", emailExists:"Бу email рўйхатдан ўтган. Ўз паролингиз билан киринг ёки уни тикланг.", regError:"Рўйхатдан ўтиб бўлмади. Қайта уриниб кўринг.", badEmail:"Email'ни текширинг.",
     linkSent:"Ҳавола почтага юборилди.", notMember:"Сиз бу платформада ҳали рўйхатдан ўтмагансиз.", footer:"Барча ҳуқуқлар ҳимояланган", loading:"Юкланмоқда…",
     home:"Бош саҳифа", favorites:"Сараланганлар", access:"Рухсат", welcome:"Хуш келибсиз", welcomeText:"Чапдаги менюдан бўлимни танланг.",
     noAccessTitle:"Рухсат ҳозирча ёпиқ", noAccessText:"Администратор рухсат берганда бўлимлар очилади. Администраторга мурожаат қилинг.",
@@ -354,7 +361,7 @@ async function doLogin(){
   const email = $("lEmail").value.trim().toLowerCase(), password = $("lPass").value;
   if (!email || !password) return aMsg(t("fillAll"));
   const { error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) return aMsg(t("wrongLogin"));
+  if (error) return aMsg(t((error.code === "email_not_confirmed" || /not confirmed/i.test(error.message || "")) ? "notConfirmed" : "wrongLogin"));
   await boot();
 }
 async function doRegister(){
@@ -436,6 +443,7 @@ function renderApp(){
         ${kids(null).map(s => item(root===s.id, esc(s.icon || "•"), L(s,"title"), "s/" + s.id)).join("")}
         <div class="nav-sep"></div>${item(v==="fav", "⭐", t("favorites"), "fav")}
         ${canSeeAccess() ? item(v==="access", "🔑", t("access"), "access") : ""}
+        <button class="nav-item" onclick="installApp()"><span class="nav-icon">📲</span> ${t("installApp")}</button>
         <button class="nav-item logout" onclick="doLogout()"><span class="nav-icon">🚪</span> ${t("logout")}</button></div></aside>
     <section class="main"><div class="topbar"><h1 id="pageTitle"></h1><div class="account"><span class="mail">${esc(S.user.email)}</span>${langDrop()}</div></div>
       <div id="main"><div class="empty">${t("loading")}</div></div>${footerHtml()}</section></div>`;
@@ -649,6 +657,20 @@ sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") setTimeout(asy
   const np = prompt(t("newPw"));
   if (np && np.length >= 6) { await sb.auth.updateUser({ password:np }); toast(t("saved")); boot(); } }, 300); });
 boot();
+
+/* ========= Установка приложения на телефон и компьютер ========= */
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+window.addEventListener("appinstalled", () => { installEvt = null; });
+async function installApp(){
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  if (standalone) return alert(t("installDone"));
+  if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch(e){} installEvt = null; return; }
+  alert(t("installHow"));
+}
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(e => console.error("Service Worker:", e)); });
+}
 </script>
 </body>
 </html>
