@@ -13,6 +13,8 @@
 <title>Yoga Platform</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="blanks.js?v=1"></script>
+<script src="blanks-yoga.js?v=1"></script>
 <style>
 /* Тема «Лотос» — одна для всех языков */
 :root, html[data-lang="ru"], html[data-lang="kz"], html[data-lang="uz"], html[data-lang="uzl"] {
@@ -125,6 +127,9 @@ footer.foot b { color:var(--gold); font-family:"PT Serif", Georgia, serif; font-
 .admin-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; padding:10px; border:1px dashed var(--line-soft); border-radius:12px; }
 h3.sub { font-size:14px; letter-spacing:1px; text-transform:uppercase; color:var(--gold2); font-family:Arial, sans-serif; margin:6px 0 10px; }
 .article { max-width:860px; line-height:1.7; font-size:16px; }
+.article .fig { margin:16px 0 20px; }
+.article .fig img, .article .fig video { display:block; width:100%; max-width:640px; border-radius:14px; background:#fffdf8; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+.article .fig figcaption { max-width:640px; font-size:14px; color:var(--muted); margin-top:8px; line-height:1.5; }
 .article img.cover { max-width:100%; border-radius:14px; margin:6px 0 14px; display:block; }
 .article h3 { font-size:21px; margin:18px 0 8px; }
 .article ul { padding-left:22px; }
@@ -507,13 +512,25 @@ function videoEmbed(url){
   if ((m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/))) u = "https://www.youtube.com/embed/" + m[1];
   else if ((m = u.match(/vimeo\.com\/(\d+)/))) u = "https://player.vimeo.com/video/" + m[1];
   else if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) u = "https://drive.google.com/file/d/" + m[1] + "/preview";
+  else if (/\.(mp4|webm)(\?|$)/i.test(u)) return `<div class="fig"><video src="${esc(u)}" controls playsinline preload="metadata"></video></div>`;
   else return `<p><a href="${esc(u)}" target="_blank" rel="noopener">▶ ${esc(u)}</a></p>`;
   return `<div class="video"><iframe src="${esc(u)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+}
+window.BLANKS_CTX = () => ({ lang:S.lang, prefix:P, user:S.user && S.user.id, brand:"Yoga Platform", site:"yoga.bncenter.kz", accent:"#c0649a" });
+function figureHtml(url, cap){
+  const u = esc(url), media = /\.(mp4|webm)(\?|$)/i.test(url)
+    ? `<video src="${u}" autoplay muted loop playsinline controls preload="metadata"></video>`
+    : `<img src="${u}" alt="${esc(cap)}" loading="lazy">`;
+  return `<figure class="fig">${media}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
 }
 function textHtml(src){
   if (!src) return "";
   const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   return src.replace(/\r/g, "").split(/\n{2,}/).map(block => {
+    const fm = block.trim().match(/^!\[([^\]]*)\]\((\S+?)\)$/);
+    if (fm) return figureHtml(fm[2], fm[1]);
+    const bm = block.trim().match(/^\[\[blank:([\w-]+)\]\]$/);
+    if (bm) return `<div data-blank="${esc(bm[1])}"></div>`;
     const lines = block.split("\n");
     if (lines.every(l => /^\s*-\s+/.test(l))) return "<ul>" + lines.map(l => "<li>" + inline(l.replace(/^\s*-\s+/, "")) + "</li>").join("") + "</ul>";
     return lines.map(l => /^##\s+/.test(l) ? "<h3>" + inline(l.replace(/^##\s+/, "")) + "</h3>" : null).every(x => x)
@@ -536,6 +553,7 @@ async function renderMaterial(m, id){
       ${textHtml(L(x,"body"))}
       ${x.source ? `<p class="muted" style="margin-top:22px">📚 ${t("srcLabel")}: ${esc(x.source)}</p>` : ""}
     </div>`;
+  if (window.Blanks) Blanks.mountAll(m);
 }
 async function toggleFav(id){
   if (S.favs.has(id)) { await sb.from(P + "_favorites").delete().eq("user_id", S.user.id).eq("material_id", id); S.favs.delete(id); }
