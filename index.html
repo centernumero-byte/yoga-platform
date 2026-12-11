@@ -111,20 +111,16 @@ footer.foot b { color:var(--gold); font-family:"PT Serif", Georgia, serif; font-
 .crumbs { font-size:13px; color:var(--muted); margin:-8px 0 16px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
 .crumbs button { background:none; border:0; color:var(--gold2); cursor:pointer; padding:0; font-size:13px; }
 .intro { line-height:1.6; margin-bottom:18px; }
-.tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; margin-bottom:22px; }
-.tile { text-align:left; border:1px solid var(--line-soft); border-radius:16px; padding:16px; cursor:pointer; color:var(--text);
-  background:linear-gradient(145deg, var(--card1), var(--card2)); display:flex; gap:12px; align-items:center; min-height:76px; transition:border-color .2s, transform .2s; }
-.tile:hover { border-color:var(--gold2); transform:translateY(-2px); }
-.tile .ti { font-size:26px; width:40px; text-align:center; flex-shrink:0; }
-.tile .tt { font-size:15px; line-height:1.3; }
-.tile .tc { font-size:12px; color:var(--muted); margin-top:3px; }
-.mats { display:flex; flex-direction:column; gap:10px; }
-.mat { display:flex; gap:14px; align-items:center; border:1px solid var(--line-soft); border-radius:14px; padding:12px 14px; cursor:pointer; background:var(--input); }
-.mat:hover { border-color:var(--gold2); }
-.mat img { width:64px; height:64px; object-fit:cover; border-radius:10px; flex-shrink:0; }
-.mat .mi { font-size:24px; width:40px; text-align:center; flex-shrink:0; }
-.mat .mt { flex:1; min-width:0; }
-.mat .mt b { color:var(--gold); font-weight:normal; font-size:16px; }
+.tiles, .mats { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:16px; margin-bottom:22px; }
+.tile, .mat { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center;
+  min-height:210px; padding:20px 14px; border:1px solid var(--gold2); border-radius:18px; cursor:pointer; color:var(--text); font-family:inherit;
+  background:linear-gradient(145deg, var(--card1), var(--card2)); box-shadow:0 10px 26px rgba(0,0,0,.14); transition:transform .2s, box-shadow .2s; }
+.tile:hover, .mat:hover { transform:translateY(-4px); box-shadow:0 14px 32px rgba(0,0,0,.22); }
+.tile .ti, .mat .mi { font-size:48px; line-height:1; }
+.tile .tt, .mat .mt b { font-size:17px; line-height:1.25; color:var(--gold); font-weight:normal; overflow-wrap:anywhere; }
+.mat img { width:96px; height:96px; object-fit:cover; border-radius:14px; }
+.mat .mt { min-width:0; }
+@media (max-width:520px) { .tiles, .mats { grid-template-columns:repeat(2, 1fr); gap:10px; } .tile, .mat { min-height:160px; padding:14px 8px; } .tile .ti, .mat .mi { font-size:38px; } .tile .tt, .mat .mt b { font-size:15px; } }
 .admin-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; padding:10px; border:1px dashed var(--line-soft); border-radius:12px; }
 h3.sub { font-size:14px; letter-spacing:1px; text-transform:uppercase; color:var(--gold2); font-family:Arial, sans-serif; margin:6px 0 10px; }
 .article { max-width:860px; line-height:1.7; font-size:16px; }
@@ -178,11 +174,8 @@ h3.sub { font-size:14px; letter-spacing:1px; text-transform:uppercase; color:var
   .account { align-self:flex-end; }
   .account .mail { max-width:170px; }
   .topbar h1 { font-size:24px; }
-  .tiles { grid-template-columns:1fr 1fr; gap:8px; }
-  .tile { padding:12px; min-height:64px; } .tile .ti { font-size:22px; width:30px; } .tile .tt { font-size:14px; }
   .modal-bg { padding:8px; align-items:flex-end; } .modal { padding:18px 14px; max-height:90vh; }
 }
-@media (max-width:420px){ .tiles { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -498,11 +491,11 @@ async function renderSection(m, id){
   const { data } = await sb.from(P + "_materials").select("id,title_ru,title_kz,title_uz,image_url,video_url,is_published,sort_order").eq("section_id", id).order("sort_order").order("created_at");
   const box = $("matBox"); if (!box) return;
   const list = data || [];
-  box.innerHTML = list.length ? matList(list)
+  box.innerHTML = list.length ? matList(list, s.icon)
     : (sub.length ? "" : `<div class="card empty">${t("emptySec")}</div>`);
 }
-function matList(list){
-  return `<div class="mats">${list.map(x => `<div class="mat" onclick="go('m/${x.id}')">${x.image_url ? `<img src="${esc(x.image_url)}" alt="" loading="lazy">` : `<span class="mi">${x.video_url ? "🎬" : "📄"}</span>`}
+function matList(list, icon){
+  return `<div class="mats">${list.map(x => `<div class="mat" onclick="go('m/${x.id}')">${x.image_url ? `<img src="${esc(x.image_url)}" alt="" loading="lazy">` : `<span class="mi">${x.video_url ? "🎬" : esc(icon || "📄")}</span>`}
     <div class="mt"><b>${esc(L(x,"title"))}</b>${x.is_published === false ? `<span class="draft">${t("draft")}</span>` : ""}</div>${S.favs.has(x.id) ? "⭐" : ""}</div>`).join("")}</div>`;
 }
 
