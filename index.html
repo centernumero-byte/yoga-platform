@@ -445,7 +445,7 @@ function renderApp(){
   const item = (on, icon, label, h) => `<button class="nav-item ${on?'active':''}" onclick="go('${h}');$('sidebar').classList.remove('open')"><span class="nav-icon">${icon}</span> ${esc(label)}</button>`;
   $("app").innerHTML = `<div class="platform">
     <aside class="sidebar" id="sidebar"><div class="side-head">${logoHtml()}<button class="burger" onclick="$('sidebar').classList.toggle('open')">☰</button></div>
-      <div class="nav">${item(v==="home", "🏠", t("home"), "")}
+      <div class="nav">
         ${kids(null).map(s => item(root===s.id, esc(s.icon || "•"), L(s,"title"), "s/" + s.id)).join("")}
         <div class="nav-sep"></div>${item(v==="fav", "⭐", t("favorites"), "fav")}
         ${canSeeAccess() ? item(v==="access", "🔑", t("access"), "access") : ""}
@@ -478,7 +478,7 @@ function renderHome(m){
   m.innerHTML = `<div class="card" style="margin-bottom:18px"><h2>${t("welcome")}</h2><p class="intro" style="margin:0">${esc(CONFIG.welcome[S.lang] || CONFIG.welcome.ru)}</p></div>
     ${S.hasAccess ? "" : noAccessHtml() + "<br>"}
     
-    ${tilesHtml(kids(null))}`;
+    `;
 }
 
 /* ========= Раздел ========= */
