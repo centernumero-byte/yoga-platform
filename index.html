@@ -107,6 +107,7 @@ footer.foot { text-align:center; padding:16px; font-size:14px; color:var(--muted
 footer.foot b { color:var(--gold); font-family:"PT Serif", Georgia, serif; font-weight:normal; font-size:16px; }
 
 /* ===== Разделы и материалы ===== */
+.backbtn { background:none; border:0; color:var(--gold2); cursor:pointer; padding:0; font-size:14px; margin:-6px 0 14px; font-family:inherit; }
 .crumbs { font-size:13px; color:var(--muted); margin:-8px 0 16px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
 .crumbs button { background:none; border:0; color:var(--gold2); cursor:pointer; padding:0; font-size:13px; }
 .intro { line-height:1.6; margin-bottom:18px; }
@@ -233,7 +234,7 @@ const I18N = {
     home:"Главная", favorites:"Избранное", access:"Доступ", welcome:"Добро пожаловать", welcomeText:"Выберите раздел в меню слева.",
     noAccessTitle:"Доступ пока закрыт", noAccessText:"Разделы откроются, когда администратор предоставит вам доступ. Обратитесь к администратору.",
     folders:"Разделы", materials:"Материалы", emptySec:"Материалы появятся здесь совсем скоро.", noFav:"Здесь будут материалы, которые вы отметите звёздочкой.",
-    addFolder:"+ Папка", addMat:"+ Материал", editSec:"✏️ Раздел", delSec:"🗑 Удалить раздел", edit:"✏️ Изменить", del:"Удалить", save:"Сохранить", cancel:"Отмена", close:"Закрыть",
+    addFolder:"+ Папка", addMat:"+ Материал", back:"Назад", editSec:"✏️ Раздел", delSec:"🗑 Удалить раздел", edit:"✏️ Изменить", del:"Удалить", save:"Сохранить", cancel:"Отмена", close:"Закрыть",
     titleRu:"Название (рус)", titleKz:"Название (қаз)", titleUz:"Название (ўзб)", introRu:"Описание (рус)", introKz:"Описание (қаз)", introUz:"Описание (ўзб)",
     bodyRu:"Текст (рус)", bodyKz:"Текст (қаз)", bodyUz:"Текст (ўзб)", icon:"Значок (эмодзи)", order:"Порядок", video:"Ссылка на видео (YouTube, Vimeo, Google Диск)",
     image:"Ссылка на картинку", source:"Источник (книга, автор)", published:"Опубликовано (видно ученикам)", draft:"черновик",
@@ -257,7 +258,7 @@ const I18N = {
     home:"Басты бет", favorites:"Таңдаулылар", access:"Қолжетімділік", welcome:"Қош келдіңіз", welcomeText:"Сол жақтағы мәзірден бөлімді таңдаңыз.",
     noAccessTitle:"Қолжетімділік әзірге жабық", noAccessText:"Әкімші қолжетімділік бергенде бөлімдер ашылады. Әкімшіге хабарласыңыз.",
     folders:"Бөлімдер", materials:"Материалдар", emptySec:"Материалдар жақында осында пайда болады.", noFav:"Жұлдызшамен белгілеген материалдарыңыз осында болады.",
-    addFolder:"+ Папка", addMat:"+ Материал", editSec:"✏️ Бөлім", delSec:"🗑 Бөлімді жою", edit:"✏️ Өзгерту", del:"Жою", save:"Сақтау", cancel:"Болдырмау", close:"Жабу",
+    addFolder:"+ Папка", addMat:"+ Материал", back:"Артқа", editSec:"✏️ Бөлім", delSec:"🗑 Бөлімді жою", edit:"✏️ Өзгерту", del:"Жою", save:"Сақтау", cancel:"Болдырмау", close:"Жабу",
     titleRu:"Атауы (орыс)", titleKz:"Атауы (қаз)", titleUz:"Атауы (өзб)", introRu:"Сипаттама (орыс)", introKz:"Сипаттама (қаз)", introUz:"Сипаттама (өзб)",
     bodyRu:"Мәтін (орыс)", bodyKz:"Мәтін (қаз)", bodyUz:"Мәтін (өзб)", icon:"Белгі (эмодзи)", order:"Реті", video:"Бейне сілтемесі (YouTube, Vimeo, Google Диск)",
     image:"Сурет сілтемесі", source:"Дереккөз (кітап, автор)", published:"Жарияланды (шәкірттерге көрінеді)", draft:"жоба",
@@ -281,7 +282,7 @@ const I18N = {
     home:"Бош саҳифа", favorites:"Сараланганлар", access:"Рухсат", welcome:"Хуш келибсиз", welcomeText:"Чапдаги менюдан бўлимни танланг.",
     noAccessTitle:"Рухсат ҳозирча ёпиқ", noAccessText:"Администратор рухсат берганда бўлимлар очилади. Администраторга мурожаат қилинг.",
     folders:"Бўлимлар", materials:"Материаллар", emptySec:"Материаллар тез орада шу ерда пайдо бўлади.", noFav:"Юлдузча билан белгилаган материалларингиз шу ерда бўлади.",
-    addFolder:"+ Папка", addMat:"+ Материал", editSec:"✏️ Бўлим", delSec:"🗑 Бўлимни ўчириш", edit:"✏️ Ўзгартириш", del:"Ўчириш", save:"Сақлаш", cancel:"Бекор қилиш", close:"Ёпиш",
+    addFolder:"+ Папка", addMat:"+ Материал", back:"Орқага", editSec:"✏️ Бўлим", delSec:"🗑 Бўлимни ўчириш", edit:"✏️ Ўзгартириш", del:"Ўчириш", save:"Сақлаш", cancel:"Бекор қилиш", close:"Ёпиш",
     titleRu:"Номи (рус)", titleKz:"Номи (қозоқ)", titleUz:"Номи (ўзб)", introRu:"Тавсиф (рус)", introKz:"Тавсиф (қозоқ)", introUz:"Тавсиф (ўзб)",
     bodyRu:"Матн (рус)", bodyKz:"Матн (қозоқ)", bodyUz:"Матн (ўзб)", icon:"Белги (эмодзи)", order:"Тартиб", video:"Видео ҳаволаси (YouTube, Vimeo, Google Диск)",
     image:"Расм ҳаволаси", source:"Манба (китоб, муаллиф)", published:"Эълон қилинган (шогирдларга кўринади)", draft:"қоралама",
@@ -470,34 +471,34 @@ function renderMain(){
 /* ========= Главная ========= */
 function tilesHtml(list){
   return `<div class="tiles">${list.map(s => { const n = kids(s.id).length;
-    return `<button class="tile" onclick="go('s/${s.id}')"><span class="ti">${esc(s.icon || "📁")}</span><span><div class="tt">${esc(L(s,"title"))}${s.is_active ? "" : `<span class="draft">${t("draft")}</span>`}</div>${n ? `<div class="tc">${n} · ${t("folders").toLowerCase()}</div>` : ""}</span></button>`; }).join("")}</div>`;
+    return `<button class="tile" onclick="go('s/${s.id}')"><span class="ti">${esc(s.icon || "📁")}</span><span><div class="tt">${esc(L(s,"title"))}${s.is_active ? "" : `<span class="draft">${t("draft")}</span>`}</div></span></button>`; }).join("")}</div>`;
 }
 function renderHome(m){
   setTitle(t("home"));
   m.innerHTML = `<div class="card" style="margin-bottom:18px"><h2>${t("welcome")}</h2><p class="intro" style="margin:0">${esc(CONFIG.welcome[S.lang] || CONFIG.welcome.ru)}</p></div>
     ${S.hasAccess ? "" : noAccessHtml() + "<br>"}
-    ${S.isAdmin ? `<div class="admin-bar"><button class="btn small" onclick="secForm(null, null)">${t("addFolder")}</button></div>` : ""}
+    
     ${tilesHtml(kids(null))}`;
 }
 
 /* ========= Раздел ========= */
 function crumbsHtml(id, extra){
-  const tr = trail(id);
-  return `<div class="crumbs"><button onclick="go('')">${t("home")}</button>${tr.map((s,i) => ` › ${i === tr.length-1 && !extra ? `<span>${esc(L(s,"title"))}</span>` : `<button onclick="go('s/${s.id}')">${esc(L(s,"title"))}</button>`}`).join("")}${extra ? " › <span>" + esc(extra) + "</span>" : ""}</div>`;
+  const sec = S.byId[id];
+  const to = extra ? "s/" + id : (sec && sec.parent_id ? "s/" + sec.parent_id : "");
+  return to ? `<button class="backbtn" onclick="go('${to}')">← ${t("back")}</button>` : "";
 }
 async function renderSection(m, id){
   const s = S.byId[id]; setTitle(L(s,"title"));
   const sub = kids(id);
   m.innerHTML = `${crumbsHtml(id)}
-    ${S.isAdmin ? `<div class="admin-bar"><button class="btn small" onclick="secForm(null,'${id}')">${t("addFolder")}</button><button class="btn small" onclick="matForm(null,'${id}')">${t("addMat")}</button>
-      <button class="btn small ghost" onclick="secForm('${id}')">${t("editSec")}</button><button class="btn small ghost" onclick="delSec('${id}')">${t("delSec")}</button></div>` : ""}
+    
     ${L(s,"intro") ? `<div class="intro">${esc(L(s,"intro"))}</div>` : ""}
     ${sub.length ? tilesHtml(sub) : ""}
     <div id="matBox"><div class="empty">${t("loading")}</div></div>`;
   const { data } = await sb.from(P + "_materials").select("id,title_ru,title_kz,title_uz,image_url,video_url,is_published,sort_order").eq("section_id", id).order("sort_order").order("created_at");
   const box = $("matBox"); if (!box) return;
   const list = data || [];
-  box.innerHTML = list.length ? (sub.length ? `<h3 class="sub">${t("materials")}</h3>` : "") + matList(list)
+  box.innerHTML = list.length ? matList(list)
     : (sub.length ? "" : `<div class="card empty">${t("emptySec")}</div>`);
 }
 function matList(list){
@@ -545,7 +546,7 @@ async function renderMaterial(m, id){
   document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.getAttribute("onclick")?.includes("'s/" + S.view.root + "'")));
   setTitle(L(x,"title"));
   m.innerHTML = `${crumbsHtml(x.section_id, L(x,"title"))}
-    ${S.isAdmin ? `<div class="admin-bar"><button class="btn small" onclick="matForm('${x.id}')">${t("edit")}</button><button class="btn small ghost" onclick="delMat('${x.id}','${x.section_id}')">🗑 ${t("del")}</button></div>` : ""}
+    
     <div class="article">
       <div class="row" style="margin-bottom:12px"><button class="fav ${S.favs.has(x.id)?'on':''}" onclick="toggleFav('${x.id}')">${S.favs.has(x.id) ? t("inFav") : t("toFav")}</button>${x.is_published ? "" : `<span class="draft">${t("draft")}</span>`}</div>
       ${x.image_url ? `<img class="cover" src="${esc(x.image_url)}" alt="">` : ""}
